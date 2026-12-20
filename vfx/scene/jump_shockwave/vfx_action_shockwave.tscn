@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://bwwrmvr1maibh"]
+
+[ext_resource type="Material" uid="uid://b4buetvf4jsoh" path="res://vfx/materials/vfx_shockwave_mat.tres" id="1_vemix"]
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_nesxd"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_j3x8h"]
+material = ExtResource("1_vemix")
+size = Vector2(2.5, 2.5)
+orientation = 1
+
+[node name="VfxActionShockwave" type="GPUParticles3D" unique_id=1452969900]
+cast_shadow = 0
+gi_mode = 0
+amount = 1
+explosiveness = 1.0
+visibility_aabb = AABB(-3.5, -1.5, -3.5, 7, 3, 7)
+process_material = SubResource("ParticleProcessMaterial_nesxd")
+draw_pass_1 = SubResource("QuadMesh_j3x8h")

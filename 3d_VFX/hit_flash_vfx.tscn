@@ -7,8 +7,8 @@
 render_priority = 0
 shader = ExtResource("2_benn1")
 shader_parameter/base_color = Color(0.95703125, 1, 0.9140625, 1)
-shader_parameter/flash_color = Color(0.9469946, 1, 0.07412809, 1)
-shader_parameter/flash_amount = 1.0
+shader_parameter/flash_color = Color(0.7282418, 0.91650254, 1, 1)
+shader_parameter/flash_amount = 0.0
 shader_parameter/flash_emission_strength = 1.0
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_c03bt"]

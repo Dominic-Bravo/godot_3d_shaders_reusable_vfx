@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://w8n8w6ew8tx"]
+
+[ext_resource type="Material" uid="uid://b4buetvf4jsoh" path="res://vfx/materials/vfx_shockwave_mat.tres" id="1_na12i"]
+[ext_resource type="Material" uid="uid://bxnn1hnxxlatm" path="res://vfx/materials/vfx_shockwave_process.tres" id="2_ycqn5"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_pwhyc"]
+
+[node name="ShockWave" type="Node3D" unique_id=1693308860]
+
+[node name="GPUParticles3D" type="GPUParticles3D" parent="." unique_id=29696805]
+transform = Transform3D(0.970215, 0.20918892, -0.122159064, -0.19288252, 0.97218287, 0.132879, 0.14655775, -0.10535887, 0.9835753, -0.62665564, -0.3794126, 0)
+material_override = ExtResource("1_na12i")
+amount = 10
+process_material = ExtResource("2_ycqn5")
+draw_pass_1 = SubResource("QuadMesh_pwhyc")
