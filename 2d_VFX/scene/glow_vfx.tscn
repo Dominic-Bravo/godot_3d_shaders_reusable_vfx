@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://byhhi2lym04cm"]
+
+[ext_resource type="Shader" uid="uid://bkmpnlw68kxh1" path="res://2d_VFX/shaders/tint_wave.gdshader" id="1_c03bt"]
+[ext_resource type="Texture2D" uid="uid://c2ks0k18i1tv6" path="res://texture/sparks_texture.jpg" id="2_7rcdo"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_y8axw"]
+shader = ExtResource("1_c03bt")
+shader_parameter/tint_color = Color(1, 0.75, 0.2, 1)
+shader_parameter/pulse_speed = 3.0
+
+[node name="Glow_VFX" type="Node2D" unique_id=1948773712]
+
+[node name="Glow" type="Sprite2D" parent="." unique_id=277415589]
+material = SubResource("ShaderMaterial_y8axw")
+position = Vector2(549, 217)
+texture = ExtResource("2_7rcdo")
