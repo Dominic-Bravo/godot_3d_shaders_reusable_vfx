@@ -33,7 +33,7 @@ data = PackedVector3Array(-20, 5, 0.25, 20, 5, 0.25, -20, -5, 0.25, 20, 5, 0.25,
 
 [node name="VfxTestWorld" type="Node3D" unique_id=1481839023]
 script = ExtResource("1_f4t8f")
-vfx_scene = ExtResource("2_4fd23")
+vfx_scene = ExtResource("2_o1u60")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=2140567204]
 environment = SubResource("Environment_jhq7k")
@@ -63,7 +63,7 @@ mesh = SubResource("BoxMesh_gqebc")
 shape = SubResource("ConcavePolygonShape3D_4opif")
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1304430742]
-transform = Transform3D(1, 0, 0, 0, 0.92718387, 0.37460658, 0, -0.37460658, 0.92718387, 0, 6, 12)
+transform = Transform3D(1, 0, 0, 0, 0.9999728, 0.00737074, 0, -0.00737074, 0.9999728, 0, 6, 0.8769121)
 
 [node name="SpawnMarker" type="Marker3D" parent="." unique_id=471116713]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)

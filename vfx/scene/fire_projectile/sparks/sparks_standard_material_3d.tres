@@ -1,0 +1,12 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://br2jmifmmwdkn"]
+
+[ext_resource type="Texture2D" uid="uid://cly7fenlbpobv" path="res://texture/T_VFX_Glow_1.PNG" id="1_ms1fp"]
+
+[resource]
+render_priority = 1
+blend_mode = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+vertex_color_is_srgb = true
+albedo_texture = ExtResource("1_ms1fp")
+billboard_mode = 3
