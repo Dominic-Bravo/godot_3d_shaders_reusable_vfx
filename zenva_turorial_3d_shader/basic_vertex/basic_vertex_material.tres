@@ -1,0 +1,8 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://b3grencwls05n"]
+
+[ext_resource type="Shader" uid="uid://cmdyiaw38jkpd" path="res://zenva_turorial_3d_shader/basic_vertex/basic_vertex.gdshader" id="1_2420y"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_2420y")
+shader_parameter/x_distance = -5.0

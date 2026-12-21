@@ -1,0 +1,23 @@
+[gd_resource type="VisualShader" format=3 uid="uid://d381aklxqaj21"]
+
+[sub_resource type="VisualShaderNodeVectorCompose" id="VisualShaderNodeVectorCompose_prphq"]
+default_input_values = [0, 1.0, 1, 0.0, 2, 0.0]
+
+[sub_resource type="VisualShaderNodeFloatConstant" id="VisualShaderNodeFloatConstant_hq8k8"]
+constant = 0.5
+
+[sub_resource type="VisualShaderNodeColorParameter" id="VisualShaderNodeColorParameter_i45gc"]
+parameter_name = "ColorParameter"
+default_value_enabled = true
+default_value = Color(0.14926213, 0.36194658, 1, 1)
+
+[resource]
+nodes/vertex/0/position = Vector2(695.832, 57.372997)
+nodes/fragment/0/position = Vector2(839.23, 104.745995)
+nodes/fragment/1/node = SubResource("VisualShaderNodeVectorCompose_prphq")
+nodes/fragment/1/position = Vector2(356.8215, 134.10973)
+nodes/fragment/2/node = SubResource("VisualShaderNodeFloatConstant_hq8k8")
+nodes/fragment/2/position = Vector2(567.6692, 237.12292)
+nodes/fragment/3/node = SubResource("VisualShaderNodeColorParameter_i45gc")
+nodes/fragment/3/position = Vector2(299.26917, 322.9229)
+nodes/fragment/connections = PackedInt32Array(1, 0, 0, 0, 2, 0, 0, 3, 3, 0, 0, 5)

@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://covm46wvhtjfl"]
+
+[ext_resource type="Shader" uid="uid://cs6aqspkprdrs" path="res://zenva_turorial_3d_shader/basic_fragment.gdshader" id="1_tanu0"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ncu48"]
+render_priority = 0
+shader = ExtResource("1_tanu0")
+
+[sub_resource type="SphereMesh" id="SphereMesh_7dhwv"]
+material = SubResource("ShaderMaterial_ncu48")
+
+[node name="BasicFragments" type="Node3D" unique_id=165220486]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.14649248, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=704096386]
+mesh = SubResource("SphereMesh_7dhwv")

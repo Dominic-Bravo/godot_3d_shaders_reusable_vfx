@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://dkk82j53jhkee"]
+
+[ext_resource type="Material" uid="uid://b3grencwls05n" path="res://zenva_turorial_3d_shader/basic_vertex/basic_vertex_material.tres" id="1_3gyv1"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_q5ax0"]
+material = ExtResource("1_3gyv1")
+
+[node name="Basic_Vertex" type="Node3D" unique_id=1574809962]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=816409130]
+mesh = SubResource("PlaneMesh_q5ax0")
