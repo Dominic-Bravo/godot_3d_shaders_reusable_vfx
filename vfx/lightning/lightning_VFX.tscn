@@ -1,0 +1,47 @@
+[gd_scene format=4 uid="uid://dowcd7r380fxd"]
+
+[ext_resource type="Material" uid="uid://c8uam1v2mnch5" path="res://vfx/lightning/main_body_lightning.tres" id="1_ddgj2"]
+[ext_resource type="ArrayMesh" uid="uid://detvuvwqbva3u" path="res://assets/2_glow_body_mesh.obj" id="3_pr3ug"]
+[ext_resource type="ArrayMesh" uid="uid://q1edd4t0mkmv" path="res://assets/3_decals_mesh.obj" id="4_s3oju"]
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_nnqya"]
+_surfaces = [{
+"aabb": AABB(-2.661711, 0.066524, -1.279181, 5.311063, 19.999998, 1.9801841),
+"format": 34896613377,
+"index_count": 78,
+"index_data": PackedByteArray("AAABAAIAAgABAAMAAAAEAAEABQAEAAAABQAGAAQABwAGAAUABwAIAAYACQAIAAcACQAKAAgACwAKAAkACwAMAAoADQAMAAsADQAOAAwADwAOAA0ADwAQAA4AEQAQAA8AEQASABAAEwASABEAEwAUABIAFQAUABMAFQAWABQAFwAWABUAFwAYABYAGQAYABcAGQAaABgAGwAaABkA"),
+"name": "Plane",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 28,
+"vertex_data": PackedByteArray("z7BC7EQ8AACjWFvr9O8AAASp//+/SgAAOmH/////AABPadbXI74AAMbIcdg9FgAA+na7wxWUAABb7QfEAAAAADmJgLABhgAA//8MsAYLAABBiV6ebKAAADX/D55aOgAA9z9liuTDAABR2/yKbnMAAGsUInezyQAAHKjweJmcAAAAABFiSLoAAIOJeWT4pQAANQ72TsmtAADKe+5PM6YAALApVjsHqgAAFYpWOxqlAADxOWInBKgAAFWaYieYpAAAQUqxE6OmAACmqrETjKQAAI9sAACipQAA55oAACKlAAA=")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_ddgj2"]
+_surfaces = [{
+"aabb": AABB(-2.661711, 0.066524, -1.279181, 5.311063, 19.999998, 1.9801841),
+"attribute_data": PackedByteArray("//+xEwAAsRP//wAAAAAAAAAAYif//2InAACsO///rDsAAMRO///ETgAAdWL//3ViAAAmdv//JnYAANiJ///YiQAAiZ3//4mdAAA6sf//OrEAAOvE///rxAAAnNj//5zYAABN7P//TewAAP///////w=="),
+"format": 34896613399,
+"index_count": 78,
+"index_data": PackedByteArray("AAABAAIAAgABAAMAAAAEAAEABQAEAAAABQAGAAQABwAGAAUABwAIAAYACQAIAAcACQAKAAgACwAKAAkACwAMAAoADQAMAAsADQAOAAwADwAOAA0ADwAQAA4AEQAQAA8AEQASABAAEwASABEAEwAUABIAFQAUABMAFQAWABQAFwAWABUAFwAYABYAGQAYABcAGQAaABgAGwAaABkA"),
+"name": "Plane",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 28,
+"vertex_data": PackedByteArray("z7BC7EQ8r5mjWFvr9O/OmwSp//+/Sp+cOmH/////o5xPadbXI75zmMbIcdg9Fu+U+na7wxWUIJRb7QfEAABNkTmJgLABhmeQ//8MsAYLJpBBiV6ebKAbizX/D55aOoOO9z9liuTDaYZR2/yKbnPwiWsUInezyUmEHKjweJmcZ4YAABFiSLrNg4OJeWT4pWOENQ72Tsmtw4LKe+5PM6bQgbApVjsHqgmBFYpWOxqltYDxOWInBKiigFWaYieYpHeAQUqxE6OmbICmqrETjKRagI9sAACipUaA55oAACKlRoD2ddIGqHXdCVh1ewuudk8N4HeQBKKHCANdivIFMpjgE6KhPx2XpckitZ0dHOOstihxlv0NQJyJEqdGTh8SpoUHBDPOHjs4qR5WLScgqTf+HjZHsBH9a20UjG24EiBx9Q7DcksNd3aPCVd8qwNXfKgD")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_nnqya")
+
+[node name="LightningVfx" type="Node3D" unique_id=629235740]
+
+[node name="1MainBodyMesh" type="MeshInstance3D" parent="." unique_id=519259977]
+material_override = ExtResource("1_ddgj2")
+mesh = SubResource("ArrayMesh_ddgj2")
+
+[node name="2GlowBodyMesh" type="MeshInstance3D" parent="." unique_id=1956698001]
+mesh = ExtResource("3_pr3ug")
+
+[node name="3DecalsMesh" type="MeshInstance3D" parent="." unique_id=1744489679]
+mesh = ExtResource("4_s3oju")

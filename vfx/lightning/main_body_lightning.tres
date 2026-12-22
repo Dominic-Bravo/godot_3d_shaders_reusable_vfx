@@ -1,0 +1,7 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://c8uam1v2mnch5"]
+
+[ext_resource type="Shader" uid="uid://3vojsn3cc3h6" path="res://vfx/lightning/main_body_shader.tres" id="1_mfbrw"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_mfbrw")

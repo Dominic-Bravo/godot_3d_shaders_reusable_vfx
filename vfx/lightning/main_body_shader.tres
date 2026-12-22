@@ -1,0 +1,42 @@
+[gd_resource type="VisualShader" format=3 uid="uid://3vojsn3cc3h6"]
+
+[ext_resource type="Texture2D" uid="uid://c4aptjkdrw100" path="res://texture/lightning/main_body.jpg" id="1_38dej"]
+
+[sub_resource type="VisualShaderNodeTexture" id="VisualShaderNodeTexture_667sj"]
+expanded_output_ports = [0]
+texture = ExtResource("1_38dej")
+
+[sub_resource type="VisualShaderNodeUVFunc" id="VisualShaderNodeUVFunc_kgyw4"]
+
+[sub_resource type="VisualShaderNodeInput" id="VisualShaderNodeInput_s7ly0"]
+input_name = "time"
+
+[sub_resource type="VisualShaderNodeVectorOp" id="VisualShaderNodeVectorOp_6ymh4"]
+default_input_values = [0, Vector2(0, 0), 1, Vector2(0, -0.5)]
+op_type = 0
+operator = 2
+
+[sub_resource type="VisualShaderNodeSmoothStep" id="VisualShaderNodeSmoothStep_1vfbb"]
+default_input_values = [0, 0.1, 1, 0.7, 2, 0.5]
+
+[sub_resource type="VisualShaderNodeInput" id="VisualShaderNodeInput_38dej"]
+expanded_output_ports = [0]
+input_name = "color"
+
+[resource]
+modes/cull = 2
+flags/unshaded = true
+nodes/fragment/0/position = Vector2(540, 120)
+nodes/fragment/1/node = SubResource("VisualShaderNodeTexture_667sj")
+nodes/fragment/1/position = Vector2(60, 100)
+nodes/fragment/2/node = SubResource("VisualShaderNodeUVFunc_kgyw4")
+nodes/fragment/2/position = Vector2(-220, 100)
+nodes/fragment/3/node = SubResource("VisualShaderNodeInput_s7ly0")
+nodes/fragment/3/position = Vector2(-680, 160)
+nodes/fragment/4/node = SubResource("VisualShaderNodeVectorOp_6ymh4")
+nodes/fragment/4/position = Vector2(-460, 340)
+nodes/fragment/5/node = SubResource("VisualShaderNodeSmoothStep_1vfbb")
+nodes/fragment/5/position = Vector2(300, 180)
+nodes/fragment/6/node = SubResource("VisualShaderNodeInput_38dej")
+nodes/fragment/6/position = Vector2(-100, -140)
+nodes/fragment/connections = PackedInt32Array(2, 0, 1, 0, 3, 0, 4, 0, 4, 0, 2, 2, 1, 1, 5, 2, 5, 0, 0, 1, 6, 0, 0, 0)
