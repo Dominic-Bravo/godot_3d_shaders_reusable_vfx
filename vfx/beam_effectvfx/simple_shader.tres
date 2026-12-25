@@ -3,12 +3,18 @@
 [ext_resource type="Texture2D" uid="uid://c7t21imh8yw4t" path="res://texture/beam_effect/T_VFX_Flare_15.PNG" id="1_8eqyh"]
 
 [sub_resource type="VisualShaderNodeTexture" id="VisualShaderNodeTexture_rl3ra"]
-expanded_output_ports = [0]
 texture = ExtResource("1_8eqyh")
 
-[sub_resource type="VisualShaderNodeInput" id="VisualShaderNodeInput_y57wf"]
-expanded_output_ports = [0]
+[sub_resource type="VisualShaderNodeVectorDecompose" id="VisualShaderNodeVectorDecompose_8eqyh"]
+default_input_values = [0, Quaternion(0, 0, 0, 0)]
+op_type = 2
+
+[sub_resource type="VisualShaderNodeInput" id="VisualShaderNodeInput_rl3ra"]
 input_name = "color"
+
+[sub_resource type="VisualShaderNodeVectorDecompose" id="VisualShaderNodeVectorDecompose_y57wf"]
+default_input_values = [0, Quaternion(0, 0, 0, 0)]
+op_type = 2
 
 [sub_resource type="VisualShaderNodeFloatOp" id="VisualShaderNodeFloatOp_mn6bs"]
 operator = 2
@@ -24,9 +30,13 @@ nodes/vertex/1/position = Vector2(140, 160)
 nodes/vertex/connections = PackedInt32Array(1, 0, 0, 10)
 nodes/fragment/0/position = Vector2(820, 140)
 nodes/fragment/1/node = SubResource("VisualShaderNodeTexture_rl3ra")
-nodes/fragment/1/position = Vector2(200, 160)
-nodes/fragment/2/node = SubResource("VisualShaderNodeInput_y57wf")
-nodes/fragment/2/position = Vector2(180, -160)
-nodes/fragment/3/node = SubResource("VisualShaderNodeFloatOp_mn6bs")
-nodes/fragment/3/position = Vector2(587.14124, -43.79781)
-nodes/fragment/connections = PackedInt32Array(2, 1, 3, 0, 1, 1, 3, 1)
+nodes/fragment/1/position = Vector2(-160, 380)
+nodes/fragment/2/node = SubResource("VisualShaderNodeVectorDecompose_8eqyh")
+nodes/fragment/2/position = Vector2(260, 520)
+nodes/fragment/3/node = SubResource("VisualShaderNodeInput_rl3ra")
+nodes/fragment/3/position = Vector2(-240, -80)
+nodes/fragment/4/node = SubResource("VisualShaderNodeVectorDecompose_y57wf")
+nodes/fragment/4/position = Vector2(240, 100)
+nodes/fragment/5/node = SubResource("VisualShaderNodeFloatOp_mn6bs")
+nodes/fragment/5/position = Vector2(460, 320)
+nodes/fragment/connections = PackedInt32Array(1, 0, 2, 0, 3, 0, 4, 0, 4, 3, 5, 0, 2, 0, 5, 1, 5, 0, 0, 1, 3, 0, 0, 0)

@@ -87,7 +87,27 @@ color = Color(1, 0.5972942, 0, 1)
 render_priority = 0
 shader = ExtResource("7_hio58")
 
+[sub_resource type="Curve" id="Curve_tekmy"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.61497325, 0.8764045), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_frn02"]
+curve = SubResource("Curve_tekmy")
+
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_xf7oq"]
+emission_shape = 1
+emission_sphere_radius = 1.0
+direction = Vector3(0, 0, 1)
+spread = 0.0
+initial_velocity_min = 5.0
+initial_velocity_max = 8.0
+radial_velocity_min = -2.2351742e-05
+radial_velocity_max = 1.9999776
+gravity = Vector3(0, 0, 0)
+scale_min = 2.0
+scale_max = 3.5
+scale_curve = SubResource("CurveTexture_frn02")
+color = Color(10.429467, 10.803038, 9.748542, 1)
 
 [sub_resource type="QuadMesh" id="QuadMesh_wi7rr"]
 size = Vector2(0.1, 0.1)
@@ -101,26 +121,39 @@ environment = SubResource("Environment_hio58")
 
 [node name="InnerEnergyBeam" type="GPUParticles3D" parent="Node3D" unique_id=1067605042]
 material_override = SubResource("ShaderMaterial_8u1au")
+emitting = false
 amount = 1
-lifetime = 2.0
+lifetime = 1.5
+one_shot = true
+explosiveness = 1.0
 process_material = SubResource("ParticleProcessMaterial_r75hs")
 draw_pass_1 = ExtResource("3_xai38")
 
 [node name="LittleInnerEnergyBeam" type="GPUParticles3D" parent="Node3D" unique_id=535975014]
 material_override = SubResource("ShaderMaterial_padc2")
+emitting = false
 amount = 1
-lifetime = 2.0
+lifetime = 1.5
+one_shot = true
+explosiveness = 1.0
 process_material = SubResource("ParticleProcessMaterial_a8c38")
 draw_pass_1 = ExtResource("3_xai38")
 
 [node name="ShockWaveBeam" type="GPUParticles3D" parent="Node3D" unique_id=927417391]
 material_override = SubResource("ShaderMaterial_5v6gd")
+emitting = false
 amount = 1
 lifetime = 1.5
+one_shot = true
+explosiveness = 1.0
 process_material = SubResource("ParticleProcessMaterial_tekmy")
 draw_pass_1 = ExtResource("5_gqlhp")
 
 [node name="GPUParticles3D" type="GPUParticles3D" parent="Node3D" unique_id=1596290043]
 material_override = SubResource("ShaderMaterial_ynv66")
+emitting = false
+amount = 50
+one_shot = true
+explosiveness = 0.2
 process_material = SubResource("ParticleProcessMaterial_xf7oq")
 draw_pass_1 = SubResource("QuadMesh_wi7rr")
