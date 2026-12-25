@@ -1,0 +1,126 @@
+[gd_scene format=3 uid="uid://c5enna0mwfmn4"]
+
+[ext_resource type="Shader" uid="uid://d18xijtbsl00o" path="res://vfx/beam_effectvfx/beam_effect_vfx.tres" id="1_kq33l"]
+[ext_resource type="Texture2D" uid="uid://d7kvko4e0jl3" path="res://texture/beam_effect/T_VFX_Noise_9.PNG" id="2_vt4gk"]
+[ext_resource type="ArrayMesh" uid="uid://c5epcusgqgfdu" path="res://vfx/beam_effectvfx/inner_beam.tres" id="3_xai38"]
+[ext_resource type="Texture2D" uid="uid://bp8mwtjqyb7qv" path="res://texture/beam_effect/Noise1_tiled.png" id="4_tekmy"]
+[ext_resource type="Texture2D" uid="uid://bw487kuik1ax" path="res://texture/beam_effect/T_VFX_Noise_4.PNG" id="4_xai38"]
+[ext_resource type="ArrayMesh" uid="uid://8b63b4phkxm2" path="res://assets/beam_effect/outer_beam_mesh.obj" id="5_gqlhp"]
+[ext_resource type="Shader" uid="uid://632m4rxgojh4" path="res://vfx/beam_effectvfx/simple_shader.tres" id="7_hio58"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_gqlhp"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_tekmy"]
+sky_material = SubResource("ProceduralSkyMaterial_gqlhp")
+
+[sub_resource type="Environment" id="Environment_hio58"]
+background_mode = 2
+sky = SubResource("Sky_tekmy")
+glow_enabled = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_8u1au"]
+render_priority = 0
+shader = ExtResource("1_kq33l")
+shader_parameter/speed = Vector2(2, -1)
+shader_parameter/energy_texture = ExtResource("2_vt4gk")
+shader_parameter/texture_power = 1.5
+shader_parameter/gradient_power = 1.0
+
+[sub_resource type="Curve" id="Curve_i0of7"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0]
+point_count = 1
+
+[sub_resource type="Curve" id="Curve_6xyvs"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0]
+point_count = 1
+
+[sub_resource type="Curve" id="Curve_xkm30"]
+_limits = [0.0, 200.0, 0.0, 1.0]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(1, 123.595505), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveXYZTexture" id="CurveXYZTexture_8i4s6"]
+curve_x = SubResource("Curve_i0of7")
+curve_y = SubResource("Curve_6xyvs")
+curve_z = SubResource("Curve_xkm30")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_r75hs"]
+gravity = Vector3(0, 0, 0)
+scale_curve = SubResource("CurveXYZTexture_8i4s6")
+color = Color(1, 0.8054922, 0.031974792, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_padc2"]
+render_priority = 0
+shader = ExtResource("1_kq33l")
+shader_parameter/speed = Vector2(2, -1)
+shader_parameter/energy_texture = ExtResource("4_tekmy")
+shader_parameter/texture_power = 2.0
+shader_parameter/gradient_power = 1.0
+
+[sub_resource type="CurveXYZTexture" id="CurveXYZTexture_6sfb2"]
+curve_x = SubResource("Curve_i0of7")
+curve_y = SubResource("Curve_6xyvs")
+curve_z = SubResource("Curve_xkm30")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_a8c38"]
+gravity = Vector3(0, 0, 0)
+scale_min = 0.29999998
+scale_max = 0.29999998
+scale_curve = SubResource("CurveXYZTexture_6sfb2")
+color = Color(1, 0.9225859, 0.58475995, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_5v6gd"]
+render_priority = 0
+shader = ExtResource("1_kq33l")
+shader_parameter/speed = Vector2(1.5, 2)
+shader_parameter/energy_texture = ExtResource("4_xai38")
+shader_parameter/texture_power = 1.5
+shader_parameter/gradient_power = 3.0
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_tekmy"]
+gravity = Vector3(0, 0, 0)
+color = Color(1, 0.5972942, 0, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ynv66"]
+render_priority = 0
+shader = ExtResource("7_hio58")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_xf7oq"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_wi7rr"]
+size = Vector2(0.1, 0.1)
+
+[node name="Node" type="Node" unique_id=1978692523]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=640255422]
+environment = SubResource("Environment_hio58")
+
+[node name="Node3D" type="Node3D" parent="." unique_id=1283986702]
+
+[node name="InnerEnergyBeam" type="GPUParticles3D" parent="Node3D" unique_id=1067605042]
+material_override = SubResource("ShaderMaterial_8u1au")
+amount = 1
+lifetime = 2.0
+process_material = SubResource("ParticleProcessMaterial_r75hs")
+draw_pass_1 = ExtResource("3_xai38")
+
+[node name="LittleInnerEnergyBeam" type="GPUParticles3D" parent="Node3D" unique_id=535975014]
+material_override = SubResource("ShaderMaterial_padc2")
+amount = 1
+lifetime = 2.0
+process_material = SubResource("ParticleProcessMaterial_a8c38")
+draw_pass_1 = ExtResource("3_xai38")
+
+[node name="ShockWaveBeam" type="GPUParticles3D" parent="Node3D" unique_id=927417391]
+material_override = SubResource("ShaderMaterial_5v6gd")
+amount = 1
+lifetime = 1.5
+process_material = SubResource("ParticleProcessMaterial_tekmy")
+draw_pass_1 = ExtResource("5_gqlhp")
+
+[node name="GPUParticles3D" type="GPUParticles3D" parent="Node3D" unique_id=1596290043]
+material_override = SubResource("ShaderMaterial_ynv66")
+process_material = SubResource("ParticleProcessMaterial_xf7oq")
+draw_pass_1 = SubResource("QuadMesh_wi7rr")
