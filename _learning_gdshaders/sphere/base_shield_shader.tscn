@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://dxx2njvh6a2pt"]
+
+[ext_resource type="Shader" uid="uid://c0q60c3ivsa0f" path="res://_learning_gdshaders/sphere/shader_sphere.gdshader" id="1_punkb"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_7ayu4"]
+seed = 3
+frequency = 0.0023
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_2cfdj"]
+noise = SubResource("FastNoiseLite_7ayu4")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_7s3dn"]
+render_priority = 0
+shader = ExtResource("1_punkb")
+shader_parameter/color_dark = Color(0.05, 0, 0.2, 1)
+shader_parameter/color_light = Color(1, 0.3602968, 0.056141376, 1)
+shader_parameter/edge_color = Color(9.01693, 2.7929318, 1.5216589, 1)
+shader_parameter/pulse_speed = 0.7270000345325
+shader_parameter/pulse_amount = 0.05
+shader_parameter/fresnel_power = 3.0
+shader_parameter/noise_tex = SubResource("NoiseTexture2D_2cfdj")
+shader_parameter/scale_a = 2.0
+shader_parameter/scale_b = 3.0
+shader_parameter/scroll_a = Vector2(0, 0.15)
+shader_parameter/scroll_b = Vector2(0.03, 0.08)
+shader_parameter/dissolve = 0.16400000779
+shader_parameter/edge_width = 0.0550000026125
+
+[sub_resource type="SphereMesh" id="SphereMesh_ea0yq"]
+
+[node name="BaseShieldShader" type="Node3D" unique_id=1663517972]
+
+[node name="Node3D" type="MeshInstance3D" parent="." unique_id=1596803440]
+transform = Transform3D(1, 0, 0, 0, 1.0000001, 0, 0, 0, 1.0000001, 0, 0, 0)
+material_override = SubResource("ShaderMaterial_7s3dn")
+mesh = SubResource("SphereMesh_ea0yq")
