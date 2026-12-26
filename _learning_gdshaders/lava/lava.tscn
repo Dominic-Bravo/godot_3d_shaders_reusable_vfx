@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://bxpmh7lat0fd"]
+
+[ext_resource type="Shader" uid="uid://ce4nsu1hk185u" path="res://_learning_gdshaders/lava/lava_shader.gdshader" id="1_3ktow"]
+[ext_resource type="Texture2D" uid="uid://bjgcyq6md2djk" path="res://texture/explosion/T_PerlinNoise_46_inv.png" id="2_ekc5m"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_dhlpm"]
+render_priority = 0
+shader = ExtResource("1_3ktow")
+shader_parameter/crust_color = Color(0.08, 0.04, 0.03, 1)
+shader_parameter/hot_color = Color(0.9, 0.15, 0, 1)
+shader_parameter/core_color = Color(1, 0.75, 0.1, 1)
+shader_parameter/glow_strength = 5.1910002465725
+shader_parameter/noise_tex = ExtResource("2_ekc5m")
+shader_parameter/wave_height = 1.0450000496375
+shader_parameter/wave_scale = 0.08
+shader_parameter/wave_speed = 0.01
+shader_parameter/lava_scale = 0.15
+shader_parameter/flow_speed = 0.02
+shader_parameter/crust_amount = 0.6000000285
+shader_parameter/edge_width = 1.13200005307148
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_rrn2s"]
+size = Vector2(20, 20)
+subdivide_width = 80
+subdivide_depth = 80
+
+[node name="Lava" type="Node3D" unique_id=2137636429]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1802627105]
+material_override = SubResource("ShaderMaterial_dhlpm")
+mesh = SubResource("PlaneMesh_rrn2s")

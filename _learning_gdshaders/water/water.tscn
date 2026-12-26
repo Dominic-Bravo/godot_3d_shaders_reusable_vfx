@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://eiqjuvck51ws"]
+
+[ext_resource type="Shader" uid="uid://bn2ostd7jkh5x" path="res://_learning_gdshaders/water/water_shader.gdshader" id="1_musqj"]
+[ext_resource type="Texture2D" uid="uid://bjgcyq6md2djk" path="res://texture/explosion/T_PerlinNoise_46_inv.png" id="2_vwx7v"]
+[ext_resource type="Texture2D" uid="uid://bp8mwtjqyb7qv" path="res://texture/beam_effect/Noise1_tiled.png" id="3_rrn2s"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vwx7v"]
+render_priority = 0
+shader = ExtResource("1_musqj")
+shader_parameter/deep_color = Color(0, 0.15, 0.35, 1)
+shader_parameter/crest_color = Color(0.3, 0.7, 0.8, 1)
+shader_parameter/sky_color = Color(0.6, 0.8, 1, 1)
+shader_parameter/water_alpha = 0.310000014725
+shader_parameter/fresnel_power = 7.818000347605
+shader_parameter/wave_noise = ExtResource("3_rrn2s")
+shader_parameter/wave_height = 0.4350000206625
+shader_parameter/wave_scale = 0.08
+shader_parameter/wave_speed = 1.5
+shader_parameter/ripple_map = ExtResource("2_vwx7v")
+shader_parameter/ripple_strength = 0.446000021185
+shader_parameter/ripple_scale = 4.0
+shader_parameter/ripple_speed = 0.05
+shader_parameter/foam_color = Color(1, 1, 1, 1)
+shader_parameter/foam_width = 0.3
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_eph5w"]
+size = Vector2(10, 10)
+subdivide_width = 100
+subdivide_depth = 100
+
+[node name="Water" type="Node3D" unique_id=1217705983]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1153501798]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=2071349320]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1509316, 0, -1.129499)
+material_override = SubResource("ShaderMaterial_vwx7v")
+mesh = SubResource("PlaneMesh_eph5w")

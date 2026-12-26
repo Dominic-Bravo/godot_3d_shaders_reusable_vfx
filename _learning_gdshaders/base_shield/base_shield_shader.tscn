@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dxx2njvh6a2pt"]
 
-[ext_resource type="Shader" uid="uid://c0q60c3ivsa0f" path="res://_learning_gdshaders/sphere/shader_sphere.gdshader" id="1_punkb"]
+[ext_resource type="Shader" uid="uid://c0q60c3ivsa0f" path="res://_learning_gdshaders/base_shield/shader_sphere.gdshader" id="1_punkb"]
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_7ayu4"]
 seed = 3

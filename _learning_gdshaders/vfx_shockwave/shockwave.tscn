@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://d28tmrju8nqm4"]
+
+[ext_resource type="Script" uid="uid://wcjgcmmuytjd" path="res://shockwave.gd" id="1_bnq1b"]
+[ext_resource type="Shader" uid="uid://cdpwhcwxfqrqu" path="res://_learning_gdshaders/vfx_shockwave/shockwave.gdshader" id="2_nogld"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_5su2t"]
+render_priority = 0
+shader = ExtResource("2_nogld")
+shader_parameter/ring_color = Color(0.8, 0.95, 1, 1)
+shader_parameter/progress = 0.5
+shader_parameter/thickness = 0.15
+shader_parameter/color_strength = 0.6
+shader_parameter/distortion = 0.02
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_370tl"]
+size = Vector2(4, 4)
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_2yjfa"]
+spread = 180.0
+flatness = 1.0
+initial_velocity_min = 2.0
+initial_velocity_max = 4.0
+gravity = Vector3(0, 0, 0)
+damping_max = 3.0000002
+
+[sub_resource type="SphereMesh" id="SphereMesh_7y1rq"]
+radius = 0.1
+height = 0.2
+
+[node name="Shockwave" type="Node3D" unique_id=450554723]
+script = ExtResource("1_bnq1b")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1529831269]
+material_override = SubResource("ShaderMaterial_5su2t")
+mesh = SubResource("PlaneMesh_370tl")
+
+[node name="Dust" type="GPUParticles3D" parent="." unique_id=29152183]
+emitting = false
+amount = 24
+lifetime = 0.6
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_2yjfa")
+draw_pass_1 = SubResource("SphereMesh_7y1rq")
