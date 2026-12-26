@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://bvejt83r333pi"]
+
+[ext_resource type="Script" uid="uid://bfovmbhb7iybt" path="res://_learning_gdshaders/vfx_lightning/vfx_lightning.gd" id="1_1uvvn"]
+[ext_resource type="Material" uid="uid://ct02ab3rxsvpe" path="res://_learning_gdshaders/vfx_lightning/lightning_body_shader_material.tres" id="2_arthd"]
+[ext_resource type="ArrayMesh" uid="uid://c0l0ish2xk316" path="res://_learning_gdshaders/vfx_lightning/lightning_mesh.tres" id="3_1uvvn"]
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_hxu37"]
+lifetime_randomness = 0.5
+emission_shape = 3
+emission_box_extents = Vector3(5, 0, 5)
+gravity = Vector3(0, 0, 0)
+scale_min = 0.7
+scale_max = 1.3
+
+[node name="VFX_Lightning" type="Node3D" unique_id=1685651015]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0)
+script = ExtResource("1_1uvvn")
+
+[node name="body_lightning" type="MeshInstance3D" parent="." unique_id=2026497439]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -22.638777)
+material_override = ExtResource("2_arthd")
+mesh = ExtResource("3_1uvvn")
+
+[node name="LightningStorm" type="GPUParticles3D" parent="." unique_id=1891437332]
+amount = 12
+lifetime = 0.4
+randomness = 1.0
+visibility_aabb = AABB(-6, -1, -6, 12, 6, 12)
+process_material = SubResource("ParticleProcessMaterial_hxu37")
+draw_pass_1 = ExtResource("3_1uvvn")

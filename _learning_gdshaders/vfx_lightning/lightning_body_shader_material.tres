@@ -1,0 +1,27 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://ct02ab3rxsvpe"]
+
+[ext_resource type="Shader" uid="uid://deaxuqvp1ipep" path="res://_learning_gdshaders/vfx_lightning/lightning_particle.gdshader" id="1_7ughq"]
+[ext_resource type="Texture2D" uid="uid://c4aptjkdrw100" path="res://texture/lightning/main_body.jpg" id="2_n4jut"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_l401h"]
+noise_type = 0
+frequency = 0.0016
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_v0v8b"]
+noise = SubResource("FastNoiseLite_l401h")
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_7ughq")
+shader_parameter/lightning_tex = ExtResource("2_n4jut")
+shader_parameter/noise_tex = SubResource("NoiseTexture2D_v0v8b")
+shader_parameter/bolt_width = 1.0
+shader_parameter/thickness = 0.02
+shader_parameter/bolt_color = Color(0.8056646, 1.3405541, 2.19147, 1)
+shader_parameter/core_color = Color(1, 1, 1, 1)
+shader_parameter/core_size = 0.4
+shader_parameter/intensity = 8.6190004094025
+shader_parameter/black_cutoff = 0.0
+shader_parameter/jitter = 0.0800000038
+shader_parameter/flicker_speed = 20.0
+shader_parameter/flicker_amount = 0.5
