@@ -49,7 +49,7 @@ curve_z = SubResource("Curve_xkm30")
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_r75hs"]
 gravity = Vector3(0, 0, 0)
 scale_curve = SubResource("CurveXYZTexture_8i4s6")
-color = Color(1, 0.8054922, 0.031974792, 1)
+color = Color(0.7273211, 1.869, 1.314828, 1)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_padc2"]
 render_priority = 0
@@ -69,7 +69,7 @@ gravity = Vector3(0, 0, 0)
 scale_min = 0.29999998
 scale_max = 0.29999998
 scale_curve = SubResource("CurveXYZTexture_6sfb2")
-color = Color(1, 0.9225859, 0.58475995, 1)
+color = Color(0.17816135, 2.568349, 0, 1)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_5v6gd"]
 render_priority = 0
@@ -81,7 +81,7 @@ shader_parameter/gradient_power = 3.0
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_tekmy"]
 gravity = Vector3(0, 0, 0)
-color = Color(1, 0.5972942, 0, 1)
+color = Color(0.727, 1.869, 1.315, 1)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ynv66"]
 render_priority = 0
@@ -107,10 +107,119 @@ gravity = Vector3(0, 0, 0)
 scale_min = 2.0
 scale_max = 3.5
 scale_curve = SubResource("CurveTexture_frn02")
-color = Color(10.429467, 10.803038, 9.748542, 1)
+color = Color(4.951536, 18.892157, 2.0284429, 1)
 
 [sub_resource type="QuadMesh" id="QuadMesh_wi7rr"]
 size = Vector2(0.1, 0.1)
+
+[sub_resource type="Animation" id="Animation_tekmy"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Node3D/InnerEnergyBeam:emitting")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Node3D/InnerEnergyBeam:process_material:color")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0.7273211, 1.869, 1.314828, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Node3D/ShockWaveBeam:emitting")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_hio58"]
+resource_name = "beam_energy"
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Node3D/LittleInnerEnergyBeam:emitting")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Node3D/InnerEnergyBeam:emitting")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Node3D/InnerEnergyBeam:process_material:color")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.001),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0.7273211, 1.869, 1.314828, 1)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Node3D/ShockWaveBeam:emitting")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.001),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Node3D/GPUParticles3D:emitting")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0.001),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_i0of7"]
+_data = {
+&"RESET": SubResource("Animation_tekmy"),
+&"beam_energy": SubResource("Animation_hio58")
+}
 
 [node name="Node" type="Node" unique_id=1978692523]
 
@@ -121,7 +230,6 @@ environment = SubResource("Environment_hio58")
 
 [node name="InnerEnergyBeam" type="GPUParticles3D" parent="Node3D" unique_id=1067605042]
 material_override = SubResource("ShaderMaterial_8u1au")
-emitting = false
 amount = 1
 lifetime = 1.5
 one_shot = true
@@ -152,8 +260,11 @@ draw_pass_1 = ExtResource("5_gqlhp")
 [node name="GPUParticles3D" type="GPUParticles3D" parent="Node3D" unique_id=1596290043]
 material_override = SubResource("ShaderMaterial_ynv66")
 emitting = false
-amount = 50
+amount = 100
 one_shot = true
 explosiveness = 0.2
 process_material = SubResource("ParticleProcessMaterial_xf7oq")
 draw_pass_1 = SubResource("QuadMesh_wi7rr")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1821564437]
+libraries/ = SubResource("AnimationLibrary_i0of7")
